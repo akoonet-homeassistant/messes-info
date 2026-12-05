@@ -1,3 +1,5 @@
+<p align="center"><img src="custom_components/messesinfo/brand/icon@2x.png" width="128" alt="Messes Info"></p>
+
 # Messes Info pour Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
@@ -23,6 +25,8 @@ Deux façons de l'utiliser (vous pouvez en ajouter autant que vous voulez) :
 1. HACS → menu ⋮ → **Dépôts personnalisés** → `https://github.com/akoonet-homeassistant/messes-info`, catégorie **Intégration**.
 2. Installez **Messes Info**, puis redémarrez Home Assistant.
 3. **Paramètres → Appareils et services → Ajouter une intégration → Messes Info**.
+
+L'icône de l'intégration s'affiche à partir de Home Assistant 2026.3.
 
 ### Configuration
 
@@ -121,6 +125,8 @@ Two ways to use it (add as many entries as you like):
 1. HACS → ⋮ menu → **Custom repositories** → `https://github.com/akoonet-homeassistant/messes-info`, category **Integration**.
 2. Install **Messes Info**, then restart Home Assistant.
 3. **Settings → Devices & services → Add integration → Messes Info**.
+
+The integration icon is shown from Home Assistant 2026.3 onwards.
 
 ### Configuration
 

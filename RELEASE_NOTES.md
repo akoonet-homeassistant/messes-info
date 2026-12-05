@@ -1,19 +1,13 @@
-# Messes Info 2026.12.1
+# Messes Info 2026.12.2
 
-## 🇫🇷 Première version
+## 🇫🇷 Nouveautés
 
-- **Ma paroisse** : recherche par commune, code postal ou nom d'église, puis choix de la paroisse ; seules ses célébrations sont gardées.
-- **Autour d'une personne** : horaires dans un rayon autour d'une personne, d'un traceur ou d'une zone, avec nouvelle recherche automatique quand elle se déplace (seuil réglable, 5 min minimum entre deux recherches).
-- Entités : calendrier « Messes », capteurs « Prochaine messe », « Église de la prochaine messe », « Prochaine messe dominicale », « Messes à venir », et en mode Autour « Église la plus proche » et sa distance ; bouton « Actualiser ».
-- Actions `messesinfo.rechercher` (avec réponse) et `messesinfo.actualiser`.
-- Confidentialité : position arrondie à ~100 m, HTTPS uniquement.
-- Interface et documentation en français et en anglais.
+- Icône et logo de l'intégration (dossier `brand/`), affichés à partir de Home Assistant 2026.3.
+- Catégorie ajoutée au manifest (`productivity_information.calendars_todos`), comme le demande la validation HACS.
+- Workflow de validation : passage à `actions/checkout@v5` (fin de Node.js 20 sur GitHub Actions).
 
-## 🇬🇧 First release
+## 🇬🇧 What's new
 
-- **My parish**: search by town, postal code or church name, then pick the parish; only its celebrations are kept.
-- **Around a person**: mass times within a radius of a person, tracker or zone, with an automatic new search when it moves (adjustable threshold, at least 5 min between searches).
-- Entities: "Masses" calendar, "Next mass", "Next mass church", "Next Sunday mass", "Upcoming masses" sensors, plus "Nearest church" and its distance in Around mode; "Refresh" button.
-- `messesinfo.rechercher` (with response) and `messesinfo.actualiser` actions.
-- Privacy: location rounded to ~100 m, HTTPS only.
-- UI and documentation in French and English.
+- Integration icon and logo (`brand/` folder), shown from Home Assistant 2026.3 onwards.
+- Category added to the manifest (`productivity_information.calendars_todos`), as requested by HACS validation.
+- Validation workflow: moved to `actions/checkout@v5` (Node.js 20 retired on GitHub Actions).
