@@ -63,9 +63,16 @@
           "scan_interval": "Refresh interval",
           "radius": "Radius",
           "move_threshold": "Movement that triggers a new search",
-          "numbered_sensors": "Number of \"Mass N\" sensors"
+          "numbered_sensors": "Number of \"Mass N\" sensors",
+          "watch_times": "Times to follow"
+        },
+        "data_description": {
+          "watch_times": "One or more times separated by commas (6 at most), for example \"18:30\" or \"10h30, 18h30\". A \"Mass at 18h30\" sensor is created for each."
         }
       }
+    },
+    "error": {
+      "invalid_times": "Unreadable time: use the 18:30 or 18h30 format, 6 times at most."
     }
   },
   "entity": {
@@ -101,6 +108,9 @@
       },
       "messe_n": {
         "name": "Mass {numero}"
+      },
+      "messe_heure": {
+        "name": "Mass at {heure}"
       }
     }
   },
