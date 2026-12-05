@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "messesinfo"
 NAME: Final = "Messes Info"
-VERSION: Final = "2026.12.4"
+VERSION: Final = "2026.12.5"
 
 # Points d'accès de l'API GWT RequestFactory utilisée par messes.info.
 # Le premier qui répond est mémorisé pour les appels suivants.
