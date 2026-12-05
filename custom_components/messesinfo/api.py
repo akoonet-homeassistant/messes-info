@@ -107,6 +107,8 @@ class Mass:
             "titre": self.title,
             "eglise": self.church.name,
             "adresse": self.church.full_address,
+            "ville": self.church.city.title(),
+            "code_postal": self.church.zipcode,
             "paroisse": self.church.community,
         }
         if self.comment:

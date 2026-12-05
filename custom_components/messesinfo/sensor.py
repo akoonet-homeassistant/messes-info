@@ -95,6 +95,8 @@ SENSORS: tuple[MessesInfoSensorDescription, ...] = (
         attrs_fn=lambda d, _c: (
             {
                 "adresse": d.nearest_church.full_address,
+                "ville": d.nearest_church.city.title(),
+                "code_postal": d.nearest_church.zipcode,
                 "paroisse": d.nearest_church.community,
                 "latitude": d.nearest_church.latitude,
                 "longitude": d.nearest_church.longitude,
