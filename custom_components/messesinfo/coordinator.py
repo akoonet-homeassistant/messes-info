@@ -102,7 +102,7 @@ class MessesInfoCoordinator(DataUpdateCoordinator[MessesInfoData]):
         self.community_id: str | None = entry.data.get(CONF_COMMUNITY_ID)
         self.community_name: str | None = entry.data.get(CONF_COMMUNITY_NAME)
         self.client = MessesInfoClient(async_get_clientsession(hass))
-        self._last_fetch: float = 0.0
+        self._last_fetch: float | None = None
         self._pending_refresh: CALLBACK_TYPE | None = None
         super().__init__(
             hass,
@@ -154,7 +154,11 @@ class MessesInfoCoordinator(DataUpdateCoordinator[MessesInfoData]):
     def _schedule_refresh_after_move(self) -> None:
         if self._pending_refresh is not None:
             return
-        wait = MIN_REFRESH_COOLDOWN - (time.monotonic() - self._last_fetch)
+        wait = (
+            0.0
+            if self._last_fetch is None
+            else MIN_REFRESH_COOLDOWN - (time.monotonic() - self._last_fetch)
+        )
 
         @callback
         def _run(_now: Any = None) -> None:
