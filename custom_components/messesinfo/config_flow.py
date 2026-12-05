@@ -24,6 +24,7 @@ from .const import (
     CONF_LONGITUDE,
     CONF_MODE,
     CONF_MOVE_THRESHOLD,
+    CONF_NUMBERED,
     CONF_NAME,
     CONF_QUERY,
     CONF_RADIUS,
@@ -32,9 +33,11 @@ from .const import (
     DEFAULT_ALL_CELEBRATIONS,
     DEFAULT_DAYS_AHEAD,
     DEFAULT_MOVE_THRESHOLD,
+    DEFAULT_NUMBERED,
     DEFAULT_RADIUS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    MAX_NUMBERED,
     MODE_AROUND,
     MODE_PARISH,
 )
@@ -52,6 +55,11 @@ _RADIUS_SELECTOR = selector.NumberSelector(
 _INTERVAL_SELECTOR = selector.NumberSelector(
     selector.NumberSelectorConfig(
         min=1, max=24, step=1, unit_of_measurement="h", mode=selector.NumberSelectorMode.BOX
+    )
+)
+_NUMBERED_SELECTOR = selector.NumberSelector(
+    selector.NumberSelectorConfig(
+        min=0, max=MAX_NUMBERED, step=1, mode=selector.NumberSelectorMode.BOX
     )
 )
 _MOVE_SELECTOR = selector.NumberSelector(
@@ -261,6 +269,9 @@ class MessesInfoOptionsFlow(OptionsFlow):
             vol.Required(
                 CONF_SCAN_INTERVAL, default=opts.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
             ): _INTERVAL_SELECTOR,
+            vol.Required(
+                CONF_NUMBERED, default=opts.get(CONF_NUMBERED, DEFAULT_NUMBERED)
+            ): _NUMBERED_SELECTOR,
         }
         if self.config_entry.data[CONF_MODE] == MODE_AROUND:
             schema[

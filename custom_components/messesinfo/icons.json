@@ -1,18 +1,45 @@
 {
   "entity": {
-    "button": { "actualiser": { "default": "mdi:refresh" } },
-    "calendar": { "calendrier": { "default": "mdi:church" } },
+    "button": {
+      "actualiser": {
+        "default": "mdi:refresh"
+      }
+    },
+    "calendar": {
+      "calendrier": {
+        "default": "mdi:church"
+      }
+    },
     "sensor": {
-      "prochaine_messe": { "default": "mdi:clock-outline" },
-      "prochaine_messe_eglise": { "default": "mdi:church" },
-      "prochaine_messe_dominicale": { "default": "mdi:calendar-star" },
-      "messes_a_venir": { "default": "mdi:format-list-numbered" },
-      "eglise_la_plus_proche": { "default": "mdi:map-marker-radius" },
-      "distance_eglise_la_plus_proche": { "default": "mdi:map-marker-distance" }
+      "prochaine_messe": {
+        "default": "mdi:clock-outline"
+      },
+      "prochaine_messe_eglise": {
+        "default": "mdi:church"
+      },
+      "prochaine_messe_dominicale": {
+        "default": "mdi:calendar-star"
+      },
+      "messes_a_venir": {
+        "default": "mdi:format-list-numbered"
+      },
+      "eglise_la_plus_proche": {
+        "default": "mdi:map-marker-radius"
+      },
+      "distance_eglise_la_plus_proche": {
+        "default": "mdi:map-marker-distance"
+      },
+      "messe_n": {
+        "default": "mdi:church"
+      }
     }
   },
   "services": {
-    "rechercher": { "service": "mdi:magnify" },
-    "actualiser": { "service": "mdi:refresh" }
+    "rechercher": {
+      "service": "mdi:magnify"
+    },
+    "actualiser": {
+      "service": "mdi:refresh"
+    }
   }
 }

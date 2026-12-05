@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "messesinfo"
 NAME: Final = "Messes Info"
-VERSION: Final = "2026.12.2"
+VERSION: Final = "2026.12.3"
 
 # Points d'accès de l'API GWT RequestFactory utilisée par messes.info.
 # Le premier qui répond est mémorisé pour les appels suivants.
@@ -44,12 +44,15 @@ CONF_DAYS_AHEAD: Final = "days_ahead"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_ALL_CELEBRATIONS: Final = "all_celebrations"
 CONF_MOVE_THRESHOLD: Final = "move_threshold"
+CONF_NUMBERED: Final = "numbered_sensors"
 
 DEFAULT_RADIUS: Final = 5.0
 DEFAULT_DAYS_AHEAD: Final = 7
 DEFAULT_SCAN_INTERVAL: Final = 6  # heures
 DEFAULT_ALL_CELEBRATIONS: Final = False
 DEFAULT_MOVE_THRESHOLD: Final = 1.0  # km
+DEFAULT_NUMBERED: Final = 5
+MAX_NUMBERED: Final = 10
 DEFAULT_PARISH_RADIUS: Final = 25.0  # km, garde-fou autour du centre de la paroisse
 
 MIN_REFRESH_COOLDOWN: Final = 300  # secondes entre deux rafraîchissements dus au déplacement

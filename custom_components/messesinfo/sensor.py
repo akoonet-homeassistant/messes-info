@@ -15,12 +15,13 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import UnitOfLength
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from homeassistant.util import dt as dt_util
 
 from .api import Mass
-from .const import ATTR_MASSES, MAX_ATTR_MASSES, MODE_AROUND
+from .const import ATTR_MASSES, DOMAIN, MAX_ATTR_MASSES, MAX_NUMBERED, MODE_AROUND
 from .coordinator import MessesInfoConfigEntry, MessesInfoCoordinator, MessesInfoData
 from .entity import MessesInfoEntity
 
@@ -123,11 +124,24 @@ async def async_setup_entry(
 ) -> None:
     """Ajoute les capteurs."""
     coordinator = entry.runtime_data
-    async_add_entities(
+    entities: list[SensorEntity] = [
         MessesInfoSensor(coordinator, desc)
         for desc in SENSORS
         if not desc.around_only or coordinator.mode == MODE_AROUND
+    ]
+    entities.extend(
+        MessesInfoNumberedSensor(coordinator, i) for i in range(1, coordinator.numbered + 1)
     )
+    async_add_entities(entities)
+
+    # Supprime les capteurs numérotés devenus inutiles (nombre réduit dans les options).
+    registry = er.async_get(hass)
+    for index in range(coordinator.numbered + 1, MAX_NUMBERED + 1):
+        entity_id = registry.async_get_entity_id(
+            "sensor", DOMAIN, f"{entry.entry_id}_{MessesInfoNumberedSensor.key(index)}"
+        )
+        if entity_id:
+            registry.async_remove(entity_id)
 
 
 class MessesInfoSensor(MessesInfoEntity, SensorEntity):
@@ -151,3 +165,36 @@ class MessesInfoSensor(MessesInfoEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Attributs."""
         return self.entity_description.attrs_fn(self.coordinator.data, self.coordinator)
+
+
+class MessesInfoNumberedSensor(MessesInfoEntity, SensorEntity):
+    """« Messe N » : la N-ième messe à venir (identifiant fixe, contenu glissant)."""
+
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    @staticmethod
+    def key(index: int) -> str:
+        """Clé (et suffixe d'identifiant unique) du capteur."""
+        return f"messe_{index}"
+
+    def __init__(self, coordinator: MessesInfoCoordinator, index: int) -> None:
+        """Initialise le capteur."""
+        super().__init__(coordinator, self.key(index))
+        self._index = index
+        self._attr_translation_key = "messe_n"
+        self._attr_translation_placeholders = {"numero": str(index)}
+
+    def _mass(self) -> Mass | None:
+        upcoming = self.coordinator.data.upcoming()
+        return upcoming[self._index - 1] if len(upcoming) >= self._index else None
+
+    @property
+    def native_value(self) -> datetime | None:
+        """Début de la messe."""
+        mass = self._mass()
+        return mass.start if mass else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Église, adresse, titre…"""
+        return _mass_attrs(self._mass())

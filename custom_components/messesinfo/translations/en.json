@@ -12,8 +12,12 @@
       "parish": {
         "title": "Find my parish",
         "description": "Type a town, a postal code or a church name, just like on messes.info.",
-        "data": { "query": "Search" },
-        "data_description": { "query": "Examples: \"Vernaison\", \"69390\", \".fr 69 Lyon Saint-Jean\"" }
+        "data": {
+          "query": "Search"
+        },
+        "data_description": {
+          "query": "Examples: \"Vernaison\", \"69390\", \".fr 69 Lyon Saint-Jean\""
+        }
       },
       "parish_select": {
         "title": "Choose the parish",
@@ -58,37 +62,80 @@
           "all_celebrations": "Include all celebrations (adoration, confession…)",
           "scan_interval": "Refresh interval",
           "radius": "Radius",
-          "move_threshold": "Movement that triggers a new search"
+          "move_threshold": "Movement that triggers a new search",
+          "numbered_sensors": "Number of \"Mass N\" sensors"
         }
       }
     }
   },
   "entity": {
-    "button": { "actualiser": { "name": "Refresh" } },
-    "calendar": { "calendrier": { "name": "Masses" } },
+    "button": {
+      "actualiser": {
+        "name": "Refresh"
+      }
+    },
+    "calendar": {
+      "calendrier": {
+        "name": "Masses"
+      }
+    },
     "sensor": {
-      "prochaine_messe": { "name": "Next mass" },
-      "prochaine_messe_eglise": { "name": "Next mass church" },
-      "prochaine_messe_dominicale": { "name": "Next Sunday mass" },
-      "messes_a_venir": { "name": "Upcoming masses", "unit_of_measurement": "masses" },
-      "eglise_la_plus_proche": { "name": "Nearest church" },
-      "distance_eglise_la_plus_proche": { "name": "Nearest church distance" }
+      "prochaine_messe": {
+        "name": "Next mass"
+      },
+      "prochaine_messe_eglise": {
+        "name": "Next mass church"
+      },
+      "prochaine_messe_dominicale": {
+        "name": "Next Sunday mass"
+      },
+      "messes_a_venir": {
+        "name": "Upcoming masses",
+        "unit_of_measurement": "masses"
+      },
+      "eglise_la_plus_proche": {
+        "name": "Nearest church"
+      },
+      "distance_eglise_la_plus_proche": {
+        "name": "Nearest church distance"
+      },
+      "messe_n": {
+        "name": "Mass {numero}"
+      }
     }
   },
   "exceptions": {
-    "api_error": { "message": "messes.info error: {error}" },
-    "position_unavailable": { "message": "Location of {entity} unavailable." },
-    "not_loaded": { "message": "No Messes Info entry is loaded." }
+    "api_error": {
+      "message": "messes.info error: {error}"
+    },
+    "position_unavailable": {
+      "message": "Location of {entity} unavailable."
+    },
+    "not_loaded": {
+      "message": "No Messes Info entry is loaded."
+    }
   },
   "services": {
     "rechercher": {
       "name": "Search masses",
       "description": "Runs a free search on messes.info and returns the celebrations found.",
       "fields": {
-        "recherche": { "name": "Search", "description": "Text as on messes.info: town, postal code, church or \"latitude:longitude\"." },
-        "date": { "name": "Date", "description": "Limit to one day." },
-        "toutes_celebrations": { "name": "All celebrations", "description": "Include adoration, confession, etc." },
-        "limite": { "name": "Limit", "description": "Maximum number of results returned." }
+        "recherche": {
+          "name": "Search",
+          "description": "Text as on messes.info: town, postal code, church or \"latitude:longitude\"."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Limit to one day."
+        },
+        "toutes_celebrations": {
+          "name": "All celebrations",
+          "description": "Include adoration, confession, etc."
+        },
+        "limite": {
+          "name": "Limit",
+          "description": "Maximum number of results returned."
+        }
       }
     },
     "actualiser": {

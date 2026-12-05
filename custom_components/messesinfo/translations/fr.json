@@ -12,8 +12,12 @@
       "parish": {
         "title": "Rechercher ma paroisse",
         "description": "Tapez une commune, un code postal ou le nom d'une église, comme sur messes.info.",
-        "data": { "query": "Recherche" },
-        "data_description": { "query": "Exemples : « Vernaison », « 69390 », « .fr 69 Lyon Saint-Jean »" }
+        "data": {
+          "query": "Recherche"
+        },
+        "data_description": {
+          "query": "Exemples : « Vernaison », « 69390 », « .fr 69 Lyon Saint-Jean »"
+        }
       },
       "parish_select": {
         "title": "Choisir la paroisse",
@@ -58,37 +62,80 @@
           "all_celebrations": "Inclure toutes les célébrations (adoration, confessions…)",
           "scan_interval": "Intervalle d'actualisation",
           "radius": "Rayon",
-          "move_threshold": "Déplacement déclenchant une nouvelle recherche"
+          "move_threshold": "Déplacement déclenchant une nouvelle recherche",
+          "numbered_sensors": "Nombre de capteurs « Messe N »"
         }
       }
     }
   },
   "entity": {
-    "button": { "actualiser": { "name": "Actualiser" } },
-    "calendar": { "calendrier": { "name": "Messes" } },
+    "button": {
+      "actualiser": {
+        "name": "Actualiser"
+      }
+    },
+    "calendar": {
+      "calendrier": {
+        "name": "Messes"
+      }
+    },
     "sensor": {
-      "prochaine_messe": { "name": "Prochaine messe" },
-      "prochaine_messe_eglise": { "name": "Église de la prochaine messe" },
-      "prochaine_messe_dominicale": { "name": "Prochaine messe dominicale" },
-      "messes_a_venir": { "name": "Messes à venir", "unit_of_measurement": "messes" },
-      "eglise_la_plus_proche": { "name": "Église la plus proche" },
-      "distance_eglise_la_plus_proche": { "name": "Distance de l'église la plus proche" }
+      "prochaine_messe": {
+        "name": "Prochaine messe"
+      },
+      "prochaine_messe_eglise": {
+        "name": "Église de la prochaine messe"
+      },
+      "prochaine_messe_dominicale": {
+        "name": "Prochaine messe dominicale"
+      },
+      "messes_a_venir": {
+        "name": "Messes à venir",
+        "unit_of_measurement": "messes"
+      },
+      "eglise_la_plus_proche": {
+        "name": "Église la plus proche"
+      },
+      "distance_eglise_la_plus_proche": {
+        "name": "Distance de l'église la plus proche"
+      },
+      "messe_n": {
+        "name": "Messe {numero}"
+      }
     }
   },
   "exceptions": {
-    "api_error": { "message": "Erreur messes.info : {error}" },
-    "position_unavailable": { "message": "Position de {entity} indisponible." },
-    "not_loaded": { "message": "Aucune entrée Messes Info n'est chargée." }
+    "api_error": {
+      "message": "Erreur messes.info : {error}"
+    },
+    "position_unavailable": {
+      "message": "Position de {entity} indisponible."
+    },
+    "not_loaded": {
+      "message": "Aucune entrée Messes Info n'est chargée."
+    }
   },
   "services": {
     "rechercher": {
       "name": "Rechercher des messes",
       "description": "Lance une recherche libre sur messes.info et renvoie les célébrations trouvées.",
       "fields": {
-        "recherche": { "name": "Recherche", "description": "Texte comme sur messes.info : commune, code postal, église ou « latitude:longitude »." },
-        "date": { "name": "Date", "description": "Limiter à un jour précis." },
-        "toutes_celebrations": { "name": "Toutes les célébrations", "description": "Inclure adoration, confessions, etc." },
-        "limite": { "name": "Limite", "description": "Nombre maximum de résultats renvoyés." }
+        "recherche": {
+          "name": "Recherche",
+          "description": "Texte comme sur messes.info : commune, code postal, église ou « latitude:longitude »."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Limiter à un jour précis."
+        },
+        "toutes_celebrations": {
+          "name": "Toutes les célébrations",
+          "description": "Inclure adoration, confessions, etc."
+        },
+        "limite": {
+          "name": "Limite",
+          "description": "Nombre maximum de résultats renvoyés."
+        }
       }
     },
     "actualiser": {

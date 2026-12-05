@@ -33,16 +33,19 @@ from .const import (
     CONF_LONGITUDE,
     CONF_MODE,
     CONF_MOVE_THRESHOLD,
+    CONF_NUMBERED,
     CONF_RADIUS,
     CONF_SCAN_INTERVAL,
     CONF_TRACKED_ENTITY,
     DEFAULT_ALL_CELEBRATIONS,
     DEFAULT_DAYS_AHEAD,
     DEFAULT_MOVE_THRESHOLD,
+    DEFAULT_NUMBERED,
     DEFAULT_PARISH_RADIUS,
     DEFAULT_RADIUS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    MAX_NUMBERED,
     MIN_REFRESH_COOLDOWN,
     MODE_AROUND,
     MODE_PARISH,
@@ -98,6 +101,7 @@ class MessesInfoCoordinator(DataUpdateCoordinator[MessesInfoData]):
             opts.get(CONF_RADIUS, DEFAULT_RADIUS if self.mode == MODE_AROUND else DEFAULT_PARISH_RADIUS)
         )
         self.move_threshold = float(opts.get(CONF_MOVE_THRESHOLD, DEFAULT_MOVE_THRESHOLD))
+        self.numbered = max(0, min(MAX_NUMBERED, int(opts.get(CONF_NUMBERED, DEFAULT_NUMBERED))))
         self.tracked_entity: str | None = entry.data.get(CONF_TRACKED_ENTITY)
         self.community_id: str | None = entry.data.get(CONF_COMMUNITY_ID)
         self.community_name: str | None = entry.data.get(CONF_COMMUNITY_NAME)
