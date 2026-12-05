@@ -1,0 +1,99 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Messes Info",
+        "description": "Que voulez-vous suivre ?",
+        "menu_options": {
+          "parish": "Ma paroisse",
+          "around": "Les paroisses autour d'une personne"
+        }
+      },
+      "parish": {
+        "title": "Rechercher ma paroisse",
+        "description": "Tapez une commune, un code postal ou le nom d'une église, comme sur messes.info.",
+        "data": { "query": "Recherche" },
+        "data_description": { "query": "Exemples : « Vernaison », « 69390 », « .fr 69 Lyon Saint-Jean »" }
+      },
+      "parish_select": {
+        "title": "Choisir la paroisse",
+        "description": "{count} paroisse(s) trouvée(s) pour « {query} ». Entre parenthèses : le nombre de lieux de culte trouvés.",
+        "data": {
+          "community_id": "Paroisse",
+          "days_ahead": "Nombre de jours à afficher",
+          "all_celebrations": "Inclure toutes les célébrations (adoration, confessions…)"
+        }
+      },
+      "around": {
+        "title": "Autour d'une personne",
+        "description": "Les horaires sont recherchés autour de la position de la personne et mis à jour quand elle se déplace. La position est arrondie à environ 100 m avant d'être envoyée à messes.info.",
+        "data": {
+          "tracked_entity": "Personne, traceur ou zone",
+          "radius": "Rayon",
+          "days_ahead": "Nombre de jours à afficher",
+          "all_celebrations": "Inclure toutes les célébrations (adoration, confessions…)",
+          "name": "Nom (facultatif)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "messes.info ne répond pas. Réessayez plus tard.",
+      "unknown": "Erreur inattendue, consultez le journal.",
+      "query_too_short": "Tapez au moins 2 caractères.",
+      "no_parish": "Aucune paroisse trouvée pour cette recherche.",
+      "entity_not_found": "Entité introuvable.",
+      "no_position": "Cette entité n'a pas de position GPS (latitude/longitude)."
+    },
+    "abort": {
+      "already_configured": "Cette source est déjà configurée.",
+      "no_coordinates": "Les lieux de cette paroisse n'ont pas de coordonnées sur messes.info."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options Messes Info",
+        "data": {
+          "days_ahead": "Nombre de jours à afficher",
+          "all_celebrations": "Inclure toutes les célébrations (adoration, confessions…)",
+          "scan_interval": "Intervalle d'actualisation",
+          "radius": "Rayon",
+          "move_threshold": "Déplacement déclenchant une nouvelle recherche"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": { "actualiser": { "name": "Actualiser" } },
+    "calendar": { "calendrier": { "name": "Messes" } },
+    "sensor": {
+      "prochaine_messe": { "name": "Prochaine messe" },
+      "prochaine_messe_eglise": { "name": "Église de la prochaine messe" },
+      "prochaine_messe_dominicale": { "name": "Prochaine messe dominicale" },
+      "messes_a_venir": { "name": "Messes à venir", "unit_of_measurement": "messes" },
+      "eglise_la_plus_proche": { "name": "Église la plus proche" },
+      "distance_eglise_la_plus_proche": { "name": "Distance de l'église la plus proche" }
+    }
+  },
+  "exceptions": {
+    "api_error": { "message": "Erreur messes.info : {error}" },
+    "position_unavailable": { "message": "Position de {entity} indisponible." },
+    "not_loaded": { "message": "Aucune entrée Messes Info n'est chargée." }
+  },
+  "services": {
+    "rechercher": {
+      "name": "Rechercher des messes",
+      "description": "Lance une recherche libre sur messes.info et renvoie les célébrations trouvées.",
+      "fields": {
+        "recherche": { "name": "Recherche", "description": "Texte comme sur messes.info : commune, code postal, église ou « latitude:longitude »." },
+        "date": { "name": "Date", "description": "Limiter à un jour précis." },
+        "toutes_celebrations": { "name": "Toutes les célébrations", "description": "Inclure adoration, confessions, etc." },
+        "limite": { "name": "Limite", "description": "Nombre maximum de résultats renvoyés." }
+      }
+    },
+    "actualiser": {
+      "name": "Actualiser",
+      "description": "Relance la recherche pour toutes les entrées Messes Info."
+    }
+  }
+}

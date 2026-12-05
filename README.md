@@ -1,0 +1,162 @@
+# Messes Info pour Home Assistant
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+![Version](https://img.shields.io/github/v/release/akoonet-homeassistant/messes-info)
+
+🇫🇷 [Français](#-français) · 🇬🇧 [English](#-english)
+
+---
+
+## 🇫🇷 Français
+
+Intégration **non officielle** qui affiche dans Home Assistant les horaires de messes publiés sur [messes.info](https://messes.info).
+
+Deux façons de l'utiliser (vous pouvez en ajouter autant que vous voulez) :
+
+| Mode | Principe |
+|---|---|
+| **Ma paroisse** | Vous cherchez votre paroisse (commune, code postal, nom d'église) et la choisissez dans la liste. Seules les célébrations de ses lieux de culte sont gardées. |
+| **Autour d'une personne** | Vous choisissez une personne (`person`), un traceur (`device_tracker`) ou une zone, et un rayon. Les horaires sont cherchés autour de sa position et **mis à jour quand elle se déplace**. |
+
+### Installation
+
+1. HACS → menu ⋮ → **Dépôts personnalisés** → `https://github.com/akoonet-homeassistant/messes-info`, catégorie **Intégration**.
+2. Installez **Messes Info**, puis redémarrez Home Assistant.
+3. **Paramètres → Appareils et services → Ajouter une intégration → Messes Info**.
+
+### Configuration
+
+**Ma paroisse** : tapez une recherche comme sur le site (`Vernaison`, `69390`, `.fr 69 Lyon`), puis choisissez la paroisse. Le nombre entre parenthèses est le nombre de lieux de culte trouvés.
+
+**Autour d'une personne** : choisissez l'entité, le rayon (0,5 à 50 km), le nombre de jours. Une nouvelle recherche est lancée quand la personne s'est déplacée de plus de 1 km (réglable), au plus une fois toutes les 5 minutes.
+
+**Options** (bouton *Configurer*) : nombre de jours (1 à 14), toutes les célébrations (adoration, confessions…), intervalle d'actualisation (1 à 24 h), rayon et seuil de déplacement en mode « Autour ».
+
+### Entités
+
+| Entité | Type | Mode | Contenu |
+|---|---|---|---|
+| Messes | `calendar` | les deux | Toutes les célébrations de la période (lieu, paroisse, distance) |
+| Prochaine messe | `sensor` (horodatage) | les deux | Début de la prochaine messe ; attributs : titre, église, adresse, paroisse, distance, coordonnées |
+| Église de la prochaine messe | `sensor` | les deux | Nom de l'église |
+| Prochaine messe dominicale | `sensor` (horodatage) | les deux | Prochaine messe du dimanche ou du samedi à partir de 17 h |
+| Messes à venir | `sensor` | les deux | Nombre de messes ; attribut `messes` : les 20 prochaines |
+| Église la plus proche | `sensor` | Autour | Nom, adresse, paroisse, coordonnées |
+| Distance de l'église la plus proche | `sensor` (km) | Autour | Distance à vol d'oiseau |
+| Actualiser | `button` | les deux | Relance la recherche |
+
+### Actions
+
+- `messesinfo.rechercher` : recherche libre, renvoie une réponse (`recherche`, `date`, `toutes_celebrations`, `limite`).
+- `messesinfo.actualiser` : actualise toutes les entrées.
+
+```yaml
+action: messesinfo.rechercher
+data:
+  recherche: ".fr 69390 Vernaison"
+  date: "2026-12-06"
+  limite: 10
+response_variable: resultat
+```
+
+### Exemples
+
+Carte (Markdown) des prochaines messes :
+
+```yaml
+type: markdown
+title: Prochaines messes
+content: >-
+  {% for m in state_attr('sensor.ma_paroisse_messes_a_venir', 'messes')[:8] %}
+  **{{ as_timestamp(m.debut) | timestamp_custom('%a %d/%m %H:%M') }}** — {{ m.eglise }}
+  {%- if m.distance_km is defined %} ({{ m.distance_km }} km){% endif %}  
+  <small>{{ m.titre }} · {{ m.adresse }}</small>
+
+  {% else %}
+  Aucune messe prévue sur la période.
+  {% endfor %}
+```
+
+Notification une heure avant chaque messe :
+
+```yaml
+alias: Rappel messe
+triggers:
+  - trigger: calendar
+    event: start
+    entity_id: calendar.ma_paroisse_messes
+    offset: "-1:00:00"
+actions:
+  - action: notify.notify
+    data:
+      title: "{{ trigger.calendar_event.summary }}"
+      message: >-
+        À {{ as_timestamp(trigger.calendar_event.start) | timestamp_custom('%H:%M') }},
+        {{ trigger.calendar_event.location }}
+mode: queued
+```
+
+### Confidentialité et limites
+
+- La position envoyée à messes.info est **arrondie à environ 100 m**, et uniquement en **HTTPS**.
+- messes.info n'a pas d'API publique documentée : l'intégration utilise celle du site. Si le site change, l'intégration peut cesser de fonctionner jusqu'à une mise à jour.
+- Les horaires sont ceux saisis par les paroisses : en cas de doute, vérifiez sur [messes.info](https://messes.info).
+- Projet indépendant, sans lien avec messes.info ni la Conférence des évêques de France.
+
+---
+
+## 🇬🇧 English
+
+**Unofficial** integration that shows mass times published on [messes.info](https://messes.info) (France) in Home Assistant.
+
+Two ways to use it (add as many entries as you like):
+
+| Mode | How it works |
+|---|---|
+| **My parish** | Search for your parish (town, postal code, church name) and pick it from the list. Only celebrations at its places of worship are kept. |
+| **Around a person** | Pick a person, a device tracker or a zone, and a radius. Mass times are searched around its location and **refreshed when it moves**. |
+
+### Installation
+
+1. HACS → ⋮ menu → **Custom repositories** → `https://github.com/akoonet-homeassistant/messes-info`, category **Integration**.
+2. Install **Messes Info**, then restart Home Assistant.
+3. **Settings → Devices & services → Add integration → Messes Info**.
+
+### Configuration
+
+**My parish**: type a search as on the website (`Vernaison`, `69390`, `.fr 69 Lyon`), then choose the parish. The number in brackets is the number of places of worship found.
+
+**Around a person**: choose the entity, the radius (0.5 to 50 km) and the number of days. A new search runs when the person has moved more than 1 km (adjustable), at most once every 5 minutes.
+
+**Options** (*Configure* button): number of days (1 to 14), all celebrations (adoration, confession…), refresh interval (1 to 24 h), radius and movement threshold in "Around" mode.
+
+### Entities
+
+| Entity | Type | Mode | Content |
+|---|---|---|---|
+| Masses | `calendar` | both | Every celebration in the period (place, parish, distance) |
+| Next mass | `sensor` (timestamp) | both | Start of the next mass; attributes: title, church, address, parish, distance, coordinates |
+| Next mass church | `sensor` | both | Church name |
+| Next Sunday mass | `sensor` (timestamp) | both | Next mass on Sunday, or Saturday from 5 pm |
+| Upcoming masses | `sensor` | both | Number of masses; `messes` attribute: the next 20 |
+| Nearest church | `sensor` | Around | Name, address, parish, coordinates |
+| Nearest church distance | `sensor` (km) | Around | Straight-line distance |
+| Refresh | `button` | both | Runs the search again |
+
+### Actions
+
+- `messesinfo.rechercher`: free search that returns a response (`recherche`, `date`, `toutes_celebrations`, `limite`).
+- `messesinfo.actualiser`: refreshes every entry.
+
+The YAML examples above (Markdown card, reminder automation) work the same way; entity IDs follow your Home Assistant language (for example `sensor.my_parish_upcoming_masses` in English).
+
+### Privacy and limits
+
+- The location sent to messes.info is **rounded to about 100 m**, and sent over **HTTPS** only.
+- messes.info has no documented public API: the integration uses the website's own. If the site changes, the integration may stop working until it is updated.
+- Times are entered by the parishes themselves: check [messes.info](https://messes.info) if in doubt.
+- Independent project, not affiliated with messes.info or the French Bishops' Conference.
+
+## Licence / License
+
+MIT

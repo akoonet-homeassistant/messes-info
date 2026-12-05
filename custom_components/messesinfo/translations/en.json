@@ -1,0 +1,99 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Messes Info",
+        "description": "What do you want to follow?",
+        "menu_options": {
+          "parish": "My parish",
+          "around": "Parishes around a person"
+        }
+      },
+      "parish": {
+        "title": "Find my parish",
+        "description": "Type a town, a postal code or a church name, just like on messes.info.",
+        "data": { "query": "Search" },
+        "data_description": { "query": "Examples: \"Vernaison\", \"69390\", \".fr 69 Lyon Saint-Jean\"" }
+      },
+      "parish_select": {
+        "title": "Choose the parish",
+        "description": "{count} parish(es) found for \"{query}\". In brackets: number of places of worship found.",
+        "data": {
+          "community_id": "Parish",
+          "days_ahead": "Number of days to show",
+          "all_celebrations": "Include all celebrations (adoration, confession…)"
+        }
+      },
+      "around": {
+        "title": "Around a person",
+        "description": "Mass times are searched around the person's location and updated when they move. The location is rounded to about 100 m before being sent to messes.info.",
+        "data": {
+          "tracked_entity": "Person, tracker or zone",
+          "radius": "Radius",
+          "days_ahead": "Number of days to show",
+          "all_celebrations": "Include all celebrations (adoration, confession…)",
+          "name": "Name (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "messes.info is not responding. Try again later.",
+      "unknown": "Unexpected error, check the log.",
+      "query_too_short": "Type at least 2 characters.",
+      "no_parish": "No parish found for this search.",
+      "entity_not_found": "Entity not found.",
+      "no_position": "This entity has no GPS position (latitude/longitude)."
+    },
+    "abort": {
+      "already_configured": "This source is already configured.",
+      "no_coordinates": "The places of this parish have no coordinates on messes.info."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Messes Info options",
+        "data": {
+          "days_ahead": "Number of days to show",
+          "all_celebrations": "Include all celebrations (adoration, confession…)",
+          "scan_interval": "Refresh interval",
+          "radius": "Radius",
+          "move_threshold": "Movement that triggers a new search"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": { "actualiser": { "name": "Refresh" } },
+    "calendar": { "calendrier": { "name": "Masses" } },
+    "sensor": {
+      "prochaine_messe": { "name": "Next mass" },
+      "prochaine_messe_eglise": { "name": "Next mass church" },
+      "prochaine_messe_dominicale": { "name": "Next Sunday mass" },
+      "messes_a_venir": { "name": "Upcoming masses", "unit_of_measurement": "masses" },
+      "eglise_la_plus_proche": { "name": "Nearest church" },
+      "distance_eglise_la_plus_proche": { "name": "Nearest church distance" }
+    }
+  },
+  "exceptions": {
+    "api_error": { "message": "messes.info error: {error}" },
+    "position_unavailable": { "message": "Location of {entity} unavailable." },
+    "not_loaded": { "message": "No Messes Info entry is loaded." }
+  },
+  "services": {
+    "rechercher": {
+      "name": "Search masses",
+      "description": "Runs a free search on messes.info and returns the celebrations found.",
+      "fields": {
+        "recherche": { "name": "Search", "description": "Text as on messes.info: town, postal code, church or \"latitude:longitude\"." },
+        "date": { "name": "Date", "description": "Limit to one day." },
+        "toutes_celebrations": { "name": "All celebrations", "description": "Include adoration, confession, etc." },
+        "limite": { "name": "Limit", "description": "Maximum number of results returned." }
+      }
+    },
+    "actualiser": {
+      "name": "Refresh",
+      "description": "Runs the search again for every Messes Info entry."
+    }
+  }
+}
