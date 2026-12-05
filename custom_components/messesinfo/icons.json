@@ -31,6 +31,9 @@
       },
       "messe_n": {
         "default": "mdi:church"
+      },
+      "messe_heure": {
+        "default": "mdi:clock-time-eight-outline"
       }
     }
   },
