@@ -18,9 +18,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
-from homeassistant.util import dt as dt_util
 
-from .api import Mass
+from .api import TZ_PARIS, Mass
 from .const import ATTR_MASSES, DOMAIN, MAX_ATTR_MASSES, MAX_NUMBERED, MODE_AROUND
 from .coordinator import MessesInfoConfigEntry, MessesInfoCoordinator, MessesInfoData
 from .entity import MessesInfoEntity
@@ -34,8 +33,8 @@ def _next(data: MessesInfoData) -> Mass | None:
 
 
 def _is_sunday_mass(mass: Mass) -> bool:
-    """Dimanche, ou samedi à partir de 17 h (messe anticipée)."""
-    local = dt_util.as_local(mass.start)
+    """Dimanche, ou samedi à partir de 17 h (messe anticipée), heure de Paris."""
+    local = mass.start.astimezone(TZ_PARIS)
     return local.weekday() == 6 or (local.weekday() == 5 and local.hour >= 17)
 
 
@@ -134,6 +133,7 @@ async def async_setup_entry(
     entities.extend(
         MessesInfoNumberedSensor(coordinator, i) for i in range(1, coordinator.numbered + 1)
     )
+    entities.extend(MessesInfoTimeSensor(coordinator, t) for t in coordinator.watch_times)
     async_add_entities(entities)
 
     # Supprime les capteurs numérotés devenus inutiles (nombre réduit dans les options).
@@ -144,6 +144,13 @@ async def async_setup_entry(
         )
         if entity_id:
             registry.async_remove(entity_id)
+
+    # Supprime les capteurs « Messe de HHhMM » des heures retirées des options.
+    keep = {f"{entry.entry_id}_{MessesInfoTimeSensor.key(t)}" for t in coordinator.watch_times}
+    prefix = f"{entry.entry_id}_{MessesInfoTimeSensor.PREFIX}"
+    for reg_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if reg_entry.unique_id.startswith(prefix) and reg_entry.unique_id not in keep:
+            registry.async_remove(reg_entry.entity_id)
 
 
 class MessesInfoSensor(MessesInfoEntity, SensorEntity):
@@ -199,4 +206,41 @@ class MessesInfoNumberedSensor(MessesInfoEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Église, adresse, titre…"""
+        return _mass_attrs(self._mass())
+
+
+class MessesInfoTimeSensor(MessesInfoEntity, SensorEntity):
+    """« Messe de 18h30 » : prochaine messe à une heure donnée (option « Heure à suivre »)."""
+
+    PREFIX = "messe_heure_"
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    @classmethod
+    def key(cls, hhmm: str) -> str:
+        """Clé (et suffixe d'identifiant unique) du capteur."""
+        return cls.PREFIX + hhmm.replace(":", "")
+
+    def __init__(self, coordinator: MessesInfoCoordinator, hhmm: str) -> None:
+        """Initialise le capteur."""
+        super().__init__(coordinator, self.key(hhmm))
+        self._hour, self._minute = (int(x) for x in hhmm.split(":"))
+        self._attr_translation_key = "messe_heure"
+        self._attr_translation_placeholders = {"heure": f"{self._hour}h{self._minute:02d}"}
+
+    def _mass(self) -> Mass | None:
+        for mass in self.coordinator.data.upcoming():
+            local = mass.start.astimezone(TZ_PARIS)  # horaires messes.info = heure de Paris
+            if (local.hour, local.minute) == (self._hour, self._minute):
+                return mass
+        return None
+
+    @property
+    def native_value(self) -> datetime | None:
+        """Début de la prochaine messe à cette heure."""
+        mass = self._mass()
+        return mass.start if mass else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Église, ville, adresse…"""
         return _mass_attrs(self._mass())
