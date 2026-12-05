@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -12,7 +13,11 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_LATITUDE, ATTR_LONGITUDE
 from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.event import async_call_later, async_track_state_change_event
+from homeassistant.helpers.event import (
+    async_call_later,
+    async_track_point_in_time,
+    async_track_state_change_event,
+)
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -37,6 +42,7 @@ from .const import (
     CONF_RADIUS,
     CONF_SCAN_INTERVAL,
     CONF_TRACKED_ENTITY,
+    CONF_WATCH_TIMES,
     DEFAULT_ALL_CELEBRATIONS,
     DEFAULT_DAYS_AHEAD,
     DEFAULT_MOVE_THRESHOLD,
@@ -46,6 +52,7 @@ from .const import (
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     MAX_NUMBERED,
+    MAX_WATCH_TIMES,
     MIN_REFRESH_COOLDOWN,
     MODE_AROUND,
     MODE_PARISH,
@@ -54,6 +61,30 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 type MessesInfoConfigEntry = ConfigEntry[MessesInfoCoordinator]
+
+_TIME_TOKEN = re.compile(r"^([01]?\d|2[0-3])\s*[:hH]\s*([0-5]\d)?$")
+
+
+def parse_watch_times(raw: Any) -> list[str]:
+    """« 18:30, 10h30 ; 9h » -> ["09:00", "10:30", "18:30"] ; ValueError si illisible."""
+    if raw is None:
+        return []
+    if isinstance(raw, (list, tuple)):
+        tokens = [str(t) for t in raw]
+    else:
+        tokens = re.split(r"[,;\s]+", str(raw).strip())
+    times: set[str] = set()
+    for token in tokens:
+        token = token.strip()
+        if not token:
+            continue
+        match = _TIME_TOKEN.match(token)
+        if not match:
+            raise ValueError(token)
+        times.add(f"{int(match.group(1)):02d}:{match.group(2) or '00'}")
+    if len(times) > MAX_WATCH_TIMES:
+        raise ValueError("trop d'heures")
+    return sorted(times)
 
 
 @dataclass(slots=True)
@@ -102,12 +133,17 @@ class MessesInfoCoordinator(DataUpdateCoordinator[MessesInfoData]):
         )
         self.move_threshold = float(opts.get(CONF_MOVE_THRESHOLD, DEFAULT_MOVE_THRESHOLD))
         self.numbered = max(0, min(MAX_NUMBERED, int(opts.get(CONF_NUMBERED, DEFAULT_NUMBERED))))
+        try:
+            self.watch_times = parse_watch_times(opts.get(CONF_WATCH_TIMES))
+        except ValueError:
+            self.watch_times = []
         self.tracked_entity: str | None = entry.data.get(CONF_TRACKED_ENTITY)
         self.community_id: str | None = entry.data.get(CONF_COMMUNITY_ID)
         self.community_name: str | None = entry.data.get(CONF_COMMUNITY_NAME)
         self.client = MessesInfoClient(async_get_clientsession(hass))
         self._last_fetch: float | None = None
         self._pending_refresh: CALLBACK_TYPE | None = None
+        self._tick: CALLBACK_TYPE | None = None
         super().__init__(
             hass,
             _LOGGER,
@@ -176,10 +212,46 @@ class MessesInfoCoordinator(DataUpdateCoordinator[MessesInfoData]):
 
     @callback
     def async_cancel_pending(self) -> None:
-        """Annule un rafraîchissement programmé."""
+        """Annule les rafraîchissements et réveils programmés."""
         if self._pending_refresh is not None:
             self._pending_refresh()
             self._pending_refresh = None
+        if self._tick is not None:
+            self._tick()
+            self._tick = None
+
+    # ------------------------------------------------------------------ réveil
+    @callback
+    def async_update_listeners(self) -> None:
+        """Met à jour les entités puis programme le prochain réveil.
+
+        Les capteurs « prochaine messe » / « Messe N » doivent glisser dès qu'une
+        messe commence, sans attendre la prochaine interrogation de messes.info.
+        """
+        super().async_update_listeners()
+        self._schedule_tick()
+
+    @callback
+    def _schedule_tick(self) -> None:
+        if self._tick is not None:
+            self._tick()
+            self._tick = None
+        if self.data is None:
+            return
+        now = dt_util.now()
+        moments = [m.start for m in self.data.masses if m.start > now]
+        moments += [m.end for m in self.data.masses if m.start <= now < m.end]
+        if not moments:
+            return
+
+        @callback
+        def _wake(_now: datetime) -> None:
+            self._tick = None
+            self.async_update_listeners()
+
+        self._tick = async_track_point_in_time(
+            self.hass, _wake, min(moments) + timedelta(seconds=1)
+        )
 
     # ------------------------------------------------------------------ update
     async def _async_update_data(self) -> MessesInfoData:
