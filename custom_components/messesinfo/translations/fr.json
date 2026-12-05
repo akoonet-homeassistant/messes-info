@@ -63,9 +63,16 @@
           "scan_interval": "Intervalle d'actualisation",
           "radius": "Rayon",
           "move_threshold": "Déplacement déclenchant une nouvelle recherche",
-          "numbered_sensors": "Nombre de capteurs « Messe N »"
+          "numbered_sensors": "Nombre de capteurs « Messe N »",
+          "watch_times": "Heures à suivre"
+        },
+        "data_description": {
+          "watch_times": "Une ou plusieurs heures séparées par des virgules (6 maximum), par exemple « 18:30 » ou « 10h30, 18h30 ». Un capteur « Messe de 18h30 » est créé pour chacune."
         }
       }
+    },
+    "error": {
+      "invalid_times": "Heure illisible : utilisez le format 18:30 ou 18h30, 6 heures maximum."
     }
   },
   "entity": {
@@ -101,6 +108,9 @@
       },
       "messe_n": {
         "name": "Messe {numero}"
+      },
+      "messe_heure": {
+        "name": "Messe de {heure}"
       }
     }
   },
