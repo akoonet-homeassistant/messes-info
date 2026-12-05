@@ -15,6 +15,7 @@ from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import Church, MessesInfoClient, MessesInfoError, sanitize_query
+from .coordinator import parse_watch_times
 from .const import (
     CONF_ALL_CELEBRATIONS,
     CONF_COMMUNITY_ID,
@@ -30,6 +31,7 @@ from .const import (
     CONF_RADIUS,
     CONF_SCAN_INTERVAL,
     CONF_TRACKED_ENTITY,
+    CONF_WATCH_TIMES,
     DEFAULT_ALL_CELEBRATIONS,
     DEFAULT_DAYS_AHEAD,
     DEFAULT_MOVE_THRESHOLD,
@@ -254,10 +256,18 @@ class MessesInfoOptionsFlow(OptionsFlow):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Formulaire d'options."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            try:
+                times = parse_watch_times(user_input.get(CONF_WATCH_TIMES))
+            except ValueError:
+                errors[CONF_WATCH_TIMES] = "invalid_times"
+            else:
+                return self.async_create_entry(
+                    data={**user_input, CONF_WATCH_TIMES: ", ".join(times)}
+                )
 
-        opts = self.config_entry.options
+        opts = {**self.config_entry.options, **(user_input or {})}
         schema: dict[Any, Any] = {
             vol.Required(
                 CONF_DAYS_AHEAD, default=opts.get(CONF_DAYS_AHEAD, DEFAULT_DAYS_AHEAD)
@@ -272,6 +282,10 @@ class MessesInfoOptionsFlow(OptionsFlow):
             vol.Required(
                 CONF_NUMBERED, default=opts.get(CONF_NUMBERED, DEFAULT_NUMBERED)
             ): _NUMBERED_SELECTOR,
+            vol.Optional(
+                CONF_WATCH_TIMES,
+                description={"suggested_value": opts.get(CONF_WATCH_TIMES, "")},
+            ): selector.TextSelector(),
         }
         if self.config_entry.data[CONF_MODE] == MODE_AROUND:
             schema[
@@ -282,4 +296,6 @@ class MessesInfoOptionsFlow(OptionsFlow):
                     CONF_MOVE_THRESHOLD, default=opts.get(CONF_MOVE_THRESHOLD, DEFAULT_MOVE_THRESHOLD)
                 )
             ] = _MOVE_SELECTOR
-        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))
+        return self.async_show_form(
+            step_id="init", data_schema=vol.Schema(schema), errors=errors
+        )
