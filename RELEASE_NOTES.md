@@ -1,11 +1,17 @@
-# Messes Info 2026.12.5
+# Messes Info 2026.12.6
 
 ## 🇫🇷 Nouveautés
 
-- Validation HACS sans aucun contrôle désactivé (le contrôle des images de marque est réactivé : l'icône est fournie dans `custom_components/messesinfo/brand/`). Préparation de l'inscription dans les dépôts HACS par défaut.
-- Aucun changement de fonctionnement par rapport à la 2026.12.4.
+- 🎉 **Messes Info est dans les dépôts HACS / Marketplace par défaut** : plus besoin de l'ajouter comme dépôt personnalisé, recherchez simplement « Messes Info ».
+- README : badge HACS Default, installation simplifiée avec le bouton « Ouvrir dans HACS / Marketplace ».
+- Aucun changement de fonctionnement par rapport à la 2026.12.5.
+
+> Si vous aviez ajouté Messes Info comme dépôt personnalisé, vous pouvez le retirer de la liste des dépôts personnalisés : l'intégration installée et sa configuration sont conservées.
 
 ## 🇬🇧 What's new
 
-- HACS validation with no check disabled (the brand images check is back on: the icon ships in `custom_components/messesinfo/brand/`). Groundwork for the HACS default repositories.
-- No functional change compared with 2026.12.4.
+- 🎉 **Messes Info is now in the HACS / Marketplace default repositories**: no need to add it as a custom repository any more, just search for "Messes Info".
+- README: HACS Default badge, simpler installation with the "Open in HACS / Marketplace" button.
+- No functional change compared with 2026.12.5.
+
+> If you had added Messes Info as a custom repository, you can remove it from the custom repositories list: the installed integration and its configuration are kept.
