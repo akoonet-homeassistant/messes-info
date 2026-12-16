@@ -2,7 +2,7 @@
 
 # Messes Info pour Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 ![Version](https://img.shields.io/github/v/release/akoonet-homeassistant/messes-info)
 
 🇫🇷 [Français](#-français) · 🇬🇧 [English](#-english)
@@ -22,8 +22,12 @@ Deux façons de l'utiliser (vous pouvez en ajouter autant que vous voulez) :
 
 ### Installation
 
-1. HACS → menu ⋮ → **Dépôts personnalisés** → `https://github.com/akoonet-homeassistant/messes-info`, catégorie **Intégration**.
-2. Installez **Messes Info**, puis redémarrez Home Assistant.
+Messes Info est dans les dépôts **HACS / Marketplace par défaut**.
+
+[![Ouvrir dans HACS / Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=akoonet-homeassistant&repository=messes-info&category=integration)
+
+1. Cliquez sur le bouton ci-dessus, ou recherchez **Messes Info** dans **HACS / Marketplace**.
+2. Cliquez sur **Télécharger**, puis redémarrez Home Assistant.
 3. **Paramètres → Appareils et services → Ajouter une intégration → Messes Info**.
 
 L'icône de l'intégration s'affiche à partir de Home Assistant 2026.3.
@@ -157,8 +161,12 @@ Two ways to use it (add as many entries as you like):
 
 ### Installation
 
-1. HACS → ⋮ menu → **Custom repositories** → `https://github.com/akoonet-homeassistant/messes-info`, category **Integration**.
-2. Install **Messes Info**, then restart Home Assistant.
+Messes Info is in the **HACS / Marketplace default** repositories.
+
+[![Open in HACS / Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=akoonet-homeassistant&repository=messes-info&category=integration)
+
+1. Click the button above, or search for **Messes Info** in **HACS / Marketplace**.
+2. Click **Download**, then restart Home Assistant.
 3. **Settings → Devices & services → Add integration → Messes Info**.
 
 The integration icon is shown from Home Assistant 2026.3 onwards.
